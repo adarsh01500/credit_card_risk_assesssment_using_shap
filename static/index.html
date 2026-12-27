@@ -1,214 +1,392 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Credit Ledger — Loan Risk Assessment</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Ledger — Loan Risk Assessment Platform</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M9 11.5h14M9 16h9.5M9 20.5h6.5' stroke='%23f8fafc' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M21 20.5h2' stroke='%23d4ae63' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<div class="page">
-
-  <header class="masthead">
-    <div class="masthead__mark">
-      <svg class="masthead__seal" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" />
-        <circle cx="20" cy="20" r="13" />
-        <path d="M20 10 L20 30 M10 20 L30 20" />
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="6" class="brand__frame" />
+        <path d="M9 11.5h14M9 16h9.5M9 20.5h6.5" class="brand__lines" />
+        <path d="M21 20.5h2" class="brand__accent" />
       </svg>
-      <div>
-        <h1>Credit Ledger</h1>
-        <p class="masthead__tag">An underwriting desk for consumer loan applications</p>
+      <div class="brand__text">
+        <h1 class="brand__name">Credit Ledger</h1>
+        <p class="brand__subtitle">Loan Risk Assessment Platform</p>
       </div>
     </div>
-    <div class="masthead__status" id="apiStatus">
-      <span class="dot" id="apiDot"></span>
-      <span id="apiStatusText">checking service…</span>
+
+    <div class="service-status" id="apiStatus" role="status" aria-live="polite">
+      <span class="status-dot" id="apiDot" aria-hidden="true"></span>
+      <span id="apiStatusText">Checking service…</span>
     </div>
-  </header>
+  </div>
+</header>
 
-  <form class="ledger" id="riskForm" novalidate>
-
-    <fieldset class="ledger__section">
-      <legend>01 — Applicant</legend>
-
-      <div class="row">
-        <label for="person_age">Age</label>
-        <div class="field">
-          <input type="number" id="person_age" name="person_age" min="18" max="100" step="1" value="30" required />
-          <span class="unit">years</span>
-        </div>
-      </div>
-
-      <div class="row">
-        <label for="person_income">Annual income</label>
-        <div class="field">
-          <span class="unit unit--prefix">₹</span>
-          <input type="number" id="person_income" name="person_income" min="0" step="1000" value="600000" required />
-        </div>
-      </div>
-
-      <div class="row">
-        <label for="person_home_ownership">Home ownership</label>
-        <div class="field">
-          <select id="person_home_ownership" name="person_home_ownership" required>
-            <option value="RENT">Renting</option>
-            <option value="MORTGAGE">Mortgage</option>
-            <option value="OWN">Owns outright</option>
-            <option value="OTHER">Other</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <label for="person_emp_length">Employment length</label>
-        <div class="field">
-          <input type="number" id="person_emp_length" name="person_emp_length" min="0" max="60" step="0.5" value="5" required />
-          <span class="unit">years</span>
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset class="ledger__section">
-      <legend>02 — Loan request</legend>
-
-      <div class="row">
-        <label for="loan_intent">Purpose</label>
-        <div class="field">
-          <select id="loan_intent" name="loan_intent" required>
-            <option value="PERSONAL">Personal</option>
-            <option value="EDUCATION">Education</option>
-            <option value="MEDICAL">Medical</option>
-            <option value="VENTURE">Venture</option>
-            <option value="HOMEIMPROVEMENT">Home improvement</option>
-            <option value="DEBTCONSOLIDATION">Debt consolidation</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <label for="loan_grade">Loan grade</label>
-        <div class="field">
-          <select id="loan_grade" name="loan_grade" required>
-            <option value="A">A</option>
-            <option value="B">B</option>
-            <option value="C">C</option>
-            <option value="D">D</option>
-            <option value="E">E</option>
-            <option value="F">F</option>
-            <option value="G">G</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <label for="loan_amnt">Loan amount</label>
-        <div class="field">
-          <span class="unit unit--prefix">₹</span>
-          <input type="number" id="loan_amnt" name="loan_amnt" min="0" step="500" value="100000" required />
-        </div>
-      </div>
-
-      <div class="row">
-        <label for="loan_int_rate">Interest rate</label>
-        <div class="field">
-          <input type="number" id="loan_int_rate" name="loan_int_rate" min="0" max="40" step="0.01" value="11.5" required />
-          <span class="unit">%</span>
-        </div>
-      </div>
-
-      <div class="row">
-        <label for="loan_percent_income">Loan as % of income</label>
-        <div class="field">
-          <input type="number" id="loan_percent_income" name="loan_percent_income" min="0" max="1" step="0.01" value="0.17" required />
-          <span class="unit">ratio</span>
-        </div>
-      </div>
-      <p class="hint" id="percentHint">Calculated from income and loan amount — edit if you need to override it.</p>
-    </fieldset>
-
-    <fieldset class="ledger__section">
-      <legend>03 — Credit bureau file</legend>
-
-      <div class="row">
-        <label for="cb_person_default_on_file">Prior default on file</label>
-        <div class="field">
-          <select id="cb_person_default_on_file" name="cb_person_default_on_file" required>
-            <option value="N">No</option>
-            <option value="Y">Yes</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <label for="cb_person_cred_hist_length">Credit history length</label>
-        <div class="field">
-          <input type="number" id="cb_person_cred_hist_length" name="cb_person_cred_hist_length" min="0" max="60" step="1" value="6" required />
-          <span class="unit">years</span>
-        </div>
-      </div>
-    </fieldset>
-
-    <div class="submit-row">
-      <button type="submit" id="submitBtn">
-        <span class="btn-label">Assess risk</span>
-        <span class="btn-spinner" aria-hidden="true"></span>
-      </button>
-      <p class="error-note" id="errorNote" role="alert" hidden></p>
+<main class="shell">
+  <div class="page-head">
+    <div>
+      <h2 class="page-head__title">Application Risk Assessment</h2>
+      <p class="page-head__desc">Enter applicant, loan, and credit bureau details to compute default probability using the live underwriting model.</p>
     </div>
+  </div>
 
-  </form>
+  <div class="dashboard">
 
-  <section class="verdict" id="verdict" aria-live="polite" hidden>
-    <div class="verdict__inner">
+    <!-- Left Column: Loan Application Form -->
+    <form class="card form-card" id="riskForm" novalidate>
 
-      <div class="verdict__gauge">
-        <svg viewBox="0 0 200 200" class="gauge">
-          <circle class="gauge__track" cx="100" cy="100" r="86" />
-          <circle class="gauge__fill" id="gaugeFill" cx="100" cy="100" r="86" />
-          <line class="gauge__threshold" id="gaugeThreshold" x1="100" y1="14" x2="100" y2="30" />
-        </svg>
-        <div class="gauge__readout">
-          <span class="gauge__number" id="probNumber">0</span><span class="gauge__percent">%</span>
-          <span class="gauge__caption">default probability</span>
+      <fieldset class="form-section">
+        <legend class="section-head">
+          <span class="section-index">01</span>
+          <span>Applicant Information</span>
+        </legend>
+
+        <div class="field-grid">
+          <div class="field-group">
+            <label class="field-label" for="person_age">Age</label>
+            <div class="input-wrap">
+              <input
+                type="number"
+                id="person_age"
+                name="person_age"
+                min="18"
+                max="100"
+                step="1"
+                value="30"
+                inputmode="numeric"
+                required
+                aria-describedby="person_age_error"
+              />
+              <span class="addon addon--suffix">years</span>
+            </div>
+            <p class="field-error" id="person_age_error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="person_income">Annual Income</label>
+            <div class="input-wrap">
+              <span class="addon addon--prefix" aria-hidden="true">₹</span>
+              <input
+                type="number"
+                id="person_income"
+                name="person_income"
+                min="0"
+                step="1000"
+                value="600000"
+                inputmode="decimal"
+                required
+                aria-describedby="person_income_error"
+              />
+            </div>
+            <p class="field-error" id="person_income_error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="person_home_ownership">Home Ownership</label>
+            <div class="select-wrap">
+              <select
+                id="person_home_ownership"
+                name="person_home_ownership"
+                required
+                aria-describedby="person_home_ownership_error"
+              >
+                <option value="RENT">Renting</option>
+                <option value="MORTGAGE">Mortgage</option>
+                <option value="OWN">Owns outright</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+            <p class="field-error" id="person_home_ownership_error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="person_emp_length">Employment Length</label>
+            <div class="input-wrap">
+              <input
+                type="number"
+                id="person_emp_length"
+                name="person_emp_length"
+                min="0"
+                max="60"
+                step="0.5"
+                value="5"
+                inputmode="decimal"
+                required
+                aria-describedby="person_emp_length_error"
+              />
+              <span class="addon addon--suffix">years</span>
+            </div>
+            <p class="field-error" id="person_emp_length_error" role="alert" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend class="section-head">
+          <span class="section-index">02</span>
+          <span>Loan Request</span>
+        </legend>
+
+        <div class="field-grid">
+          <div class="field-group">
+            <label class="field-label" for="loan_intent">Loan Purpose</label>
+            <div class="select-wrap">
+              <select
+                id="loan_intent"
+                name="loan_intent"
+                required
+                aria-describedby="loan_intent_error"
+              >
+                <option value="PERSONAL">Personal</option>
+                <option value="EDUCATION">Education</option>
+                <option value="MEDICAL">Medical</option>
+                <option value="VENTURE">Venture</option>
+                <option value="HOMEIMPROVEMENT">Home improvement</option>
+                <option value="DEBTCONSOLIDATION">Debt consolidation</option>
+              </select>
+            </div>
+            <p class="field-error" id="loan_intent_error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="loan_grade">Loan Grade</label>
+            <div class="select-wrap">
+              <select
+                id="loan_grade"
+                name="loan_grade"
+                required
+                aria-describedby="loan_grade_error"
+              >
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="E">E</option>
+                <option value="F">F</option>
+                <option value="G">G</option>
+              </select>
+            </div>
+            <p class="field-error" id="loan_grade_error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="loan_amnt">Loan Amount</label>
+            <div class="input-wrap">
+              <span class="addon addon--prefix" aria-hidden="true">₹</span>
+              <input
+                type="number"
+                id="loan_amnt"
+                name="loan_amnt"
+                min="0"
+                step="500"
+                value="100000"
+                inputmode="decimal"
+                required
+                aria-describedby="loan_amnt_error"
+              />
+            </div>
+            <p class="field-error" id="loan_amnt_error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="loan_int_rate">Interest Rate</label>
+            <div class="input-wrap">
+              <input
+                type="number"
+                id="loan_int_rate"
+                name="loan_int_rate"
+                min="0"
+                max="40"
+                step="0.01"
+                value="11.5"
+                inputmode="decimal"
+                required
+                aria-describedby="loan_int_rate_error"
+              />
+              <span class="addon addon--suffix">%</span>
+            </div>
+            <p class="field-error" id="loan_int_rate_error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group field-group--full">
+            <label class="field-label" for="loan_percent_income">Loan as % of Income</label>
+            <div class="input-wrap">
+              <input
+                type="number"
+                id="loan_percent_income"
+                name="loan_percent_income"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.17"
+                inputmode="decimal"
+                required
+                aria-describedby="percentHint loan_percent_income_error"
+              />
+              <span class="addon addon--suffix">ratio</span>
+            </div>
+            <p class="field-hint" id="percentHint">Auto-calculated from loan amount and annual income. Edit to override.</p>
+            <p class="field-error" id="loan_percent_income_error" role="alert" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-section">
+        <legend class="section-head">
+          <span class="section-index">03</span>
+          <span>Credit Bureau Information</span>
+        </legend>
+
+        <div class="field-grid">
+          <div class="field-group">
+            <label class="field-label" for="cb_person_default_on_file">Prior Default on File</label>
+            <div class="select-wrap">
+              <select
+                id="cb_person_default_on_file"
+                name="cb_person_default_on_file"
+                required
+                aria-describedby="cb_person_default_on_file_error"
+              >
+                <option value="N">No</option>
+                <option value="Y">Yes</option>
+              </select>
+            </div>
+            <p class="field-error" id="cb_person_default_on_file_error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="cb_person_cred_hist_length">Credit History Length</label>
+            <div class="input-wrap">
+              <input
+                type="number"
+                id="cb_person_cred_hist_length"
+                name="cb_person_cred_hist_length"
+                min="0"
+                max="60"
+                step="1"
+                value="6"
+                inputmode="numeric"
+                required
+                aria-describedby="cb_person_cred_hist_length_error"
+              />
+              <span class="addon addon--suffix">years</span>
+            </div>
+            <p class="field-error" id="cb_person_cred_hist_length_error" role="alert" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <div class="form-actions__meta">
+          <p class="form-actions__note" id="formNote">All fields are required before running an assessment.</p>
+          <p class="error-banner" id="errorNote" role="alert" hidden></p>
+        </div>
+
+        <div class="form-actions__buttons">
+          <button type="button" class="btn btn--secondary" id="resetBtn">Reset</button>
+          <button type="submit" class="btn btn--primary" id="submitBtn">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-label">Assess Risk</span>
+          </button>
         </div>
       </div>
 
-      <div class="verdict__detail">
-        <div class="stamp-wrap">
-          <div class="stamp" id="stampBadge">
-            <span id="stampText">LOW RISK</span>
+    </form>
+
+    <!-- Right Column: Risk Assessment Results -->
+    <aside class="card result-card" id="verdict" aria-live="polite" aria-labelledby="resultHeading">
+      <div class="result-card__head">
+        <h3 class="result-card__title" id="resultHeading">Risk Assessment Results</h3>
+        <span class="risk-badge risk-badge--neutral" id="verdictBadge">
+          <span class="risk-badge__dot" aria-hidden="true"></span>
+          <span id="verdictBadgeText">Awaiting input</span>
+        </span>
+      </div>
+
+      <div class="stale-banner" id="staleNotice" hidden>
+        Inputs have been modified. Select <strong>Assess Risk</strong> to refresh this estimate.
+      </div>
+
+      <div class="api-error-panel" id="apiErrorPanel" role="alert" hidden>
+        <p class="api-error-panel__title">Assessment Unavailable</p>
+        <p class="api-error-panel__message" id="apiErrorMessage"></p>
+      </div>
+
+      <div class="gauge-block" id="gaugeBlock">
+        <div class="gauge-wrap">
+          <svg class="gauge" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="Default probability gauge">
+            <circle class="gauge__track" cx="96" cy="96" r="80" />
+            <circle class="gauge__fill" id="gaugeFill" cx="96" cy="96" r="80" />
+            <line class="gauge__threshold" id="gaugeThreshold" x1="96" y1="9" x2="96" y2="23" hidden />
+          </svg>
+          <div class="gauge__readout">
+            <div class="gauge__value">
+              <span class="gauge__number" id="probNumber">—</span><span class="gauge__percent" id="probUnit" hidden>%</span>
+            </div>
+            <span class="gauge__caption">Default Probability</span>
           </div>
         </div>
 
-        <dl class="ledger-facts">
-          <div>
-            <dt>Default probability</dt>
-            <dd id="factProb">—</dd>
-          </div>
-          <div>
-            <dt>Decision threshold</dt>
-            <dd id="factThreshold">—</dd>
-          </div>
-          <div>
-            <dt>Model verdict</dt>
-            <dd id="factResult">—</dd>
-          </div>
-        </dl>
+        <p class="empty-copy" id="emptyStateCopy">
+          Submit the application form to receive a real-time default probability estimate and model verdict.
+        </p>
+
+        <div class="gauge-legend" id="gaugeLegend" hidden>
+          <span class="legend-item">
+            <span class="legend-swatch" id="legendFillSwatch"></span>
+            Probability
+          </span>
+          <span class="legend-item">
+            <span class="legend-tick"></span>
+            Threshold
+          </span>
+        </div>
       </div>
 
-    </div>
-  </section>
+      <dl class="metrics" id="metricsList">
+        <div class="metrics__row">
+          <dt>Default Probability</dt>
+          <dd id="factProb">—</dd>
+        </div>
+        <div class="metrics__row">
+          <dt>Decision Threshold</dt>
+          <dd id="factThreshold">—</dd>
+        </div>
+        <div class="metrics__row">
+          <dt>Model Verdict</dt>
+          <dd id="factResult">
+            <span class="metrics__placeholder">—</span>
+          </dd>
+        </div>
+      </dl>
 
-  <footer class="foot">
-    <p>Figures are model estimates, not a lending decision. Recorded for reference only.</p>
-  </footer>
+      <p class="threshold-note" id="thresholdNote" hidden></p>
 
-</div>
+      <div class="result-card__foot">
+        <p>Figures reflect live model estimates and do not constitute a final lending decision.</p>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span>Credit Ledger</span>
+    <span>Consumer Loan Underwriting Interface</span>
+  </div>
+</footer>
 
 <script src="script.js"></script>
 </body>
